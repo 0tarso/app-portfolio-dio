@@ -1,0 +1,15 @@
+export const logos: Record<string, any> = {
+  js: require("../../../assets/icons/javascript.png"),
+  react: require("../../../assets/icons/react.png"),
+  node: require("../../../assets/icons/node.png"),
+  expo: require("../../../assets/icons/expo.png"),
+  express: require("../../../assets/icons/expressJs.png"),
+  figma: require("../../../assets/icons/figma.png"),
+  git: require("../../../assets/icons/git.png"),
+  github: require("../../../assets/icons/github.png"),
+  tailwind: require("../../../assets/icons/tailwind.png"),
+  ts: require("../../../assets/icons/typescript.png"),
+  pgsql: require("../../../assets/icons/postgresql.png"),
+  mysql: require("../../../assets/icons/mysql.png"),
+  firebase: require("../../../assets/icons/firebase.png"),
+};

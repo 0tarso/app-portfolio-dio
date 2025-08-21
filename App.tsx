@@ -1,20 +1,33 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import 'react-native-gesture-handler'
+import { Routes } from './src/routes';
+import { useFonts } from 'expo-font';
+import { useEffect } from 'react';
+import { ScrollProvider } from './src/contexts/ScrollHeaderContext';
 
 export default function App() {
+
+  const [fontsLoaded, error] = useFonts({
+    OverpassBlack: require('./assets/fonts/Overpass-Black.ttf'),
+    OverpassBold: require('./assets/fonts/Overpass-Bold.ttf'),
+    OverpassRegular: require('./assets/fonts/Overpass-Regular.ttf'),
+    OverpassMedium: require('./assets/fonts/Overpass-Medium.ttf'),
+  });
+
+  useEffect(() => {
+    if (fontsLoaded) console.log("Fontes carregadas!")
+    else console.log("Erro ao carregar => ", error)
+  }, [fontsLoaded, error])
+
+  if (!fontsLoaded) {
+    return null
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <ScrollProvider>
+        <Routes />
+      </ScrollProvider>
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
